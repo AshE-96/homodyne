@@ -26,5 +26,6 @@
 | B07 | AI از یک عکس می‌فهمد کجایی؟ (photo geolocation; from [`idea-bank-bridge-fa.md`](season-01/idea-bank-bridge-fa.md)) | [`parts/04-global/hmd-b07-…`](../parts/04-global/hmd-b07-photo-geolocation/) | Needs 20-photo run [RUN] · 1 [VERIFY] |
 
 Season map, calendar, hook bank, thumbnail system and idea bank: [`season-01/README-fa.md`](season-01/README-fa.md).
+Live idea bank (approved daily topic cards with value score and release window, refreshed by `make desk`): [`idea-bank-live-fa.md`](idea-bank-live-fa.md).
 Production rules for every episode: [`season-01/episode-bible-fa.md`](season-01/episode-bible-fa.md).
 Benchmark course E01–E09 are all v5 packages (HMD-002…010 even numbers, then HMD-012, 014, 016, 018). Odd numbers HMD-011…019 are planned standalone episodes, not built yet.

@@ -1,11 +1,12 @@
 # Homodyne: episode packages, recording kit and website.
 PY ?= python3
-.PHONY: help decks episodes teleprompter selftest site site-dev preview deploy check
+.PHONY: help decks episodes teleprompter desk selftest site site-dev preview deploy check
 
 help:
 	@echo "make decks         build deck-fa.html + deck-en.html from each deck.src.html"
 	@echo "make episodes      check every episode package (beats, words, decks, links)"
 	@echo "make teleprompter  write parts/…/recording/ (teleprompter + recording sheet) for every episode"
+	@echo "make desk          pull approved Desk cards into channel/idea-bank-live-fa.md"
 	@echo "make selftest      run the artifact self-tests"
 	@echo "make site          build homodyne.m2gh.ir into site/dist"
 	@echo "make site-dev      local dev server with future posts visible"
@@ -26,8 +27,12 @@ episodes:
 teleprompter:
 	$(PY) scripts/export-teleprompter.py
 
+desk:
+	$(PY) scripts/desk-sync.py
+
 selftest:
 	$(PY) tools/test_bluff_lab.py
+	$(PY) scripts/desk-sync.py --selftest > /dev/null
 	$(PY) parts/04-global/hmd-b07-photo-geolocation/artifact/geo_lab.py selftest
 	$(PY) parts/04-global/hmd-g01-model-collapse/artifact/collapse_lab.py --quick > /dev/null
 	$(PY) parts/03-standalone/hmd-003-wildfire-from-space/artifact/firms_timeline.py --demo --quiet > /dev/null
