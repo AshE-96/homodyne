@@ -1,0 +1,116 @@
+{
+ "rice": {
+  "name_fa": "برنج طارم",
+  "allowed_units": [
+   "kg",
+   "g"
+  ],
+  "base_unit": "kg",
+  "toman_per_base_unit": 300000,
+  "household_cap": 30
+ },
+ "chicken": {
+  "name_fa": "مرغ",
+  "allowed_units": [
+   "kg",
+   "g"
+  ],
+  "base_unit": "kg",
+  "toman_per_base_unit": 150000,
+  "household_cap": 10
+ },
+ "potato": {
+  "name_fa": "سیب‌زمینی",
+  "allowed_units": [
+   "kg",
+   "g"
+  ],
+  "base_unit": "kg",
+  "toman_per_base_unit": 50000,
+  "household_cap": 20
+ },
+ "tomato": {
+  "name_fa": "گوجه‌فرنگی",
+  "allowed_units": [
+   "kg",
+   "g"
+  ],
+  "base_unit": "kg",
+  "toman_per_base_unit": 60000,
+  "household_cap": 20
+ },
+ "cheese": {
+  "name_fa": "پنیر لیقوان",
+  "allowed_units": [
+   "kg",
+   "g"
+  ],
+  "base_unit": "kg",
+  "toman_per_base_unit": 400000,
+  "household_cap": 5
+ },
+ "saffron": {
+  "name_fa": "زعفران",
+  "allowed_units": [
+   "g"
+  ],
+  "base_unit": "g",
+  "toman_per_base_unit": 150000,
+  "household_cap": 20
+ },
+ "tea": {
+  "name_fa": "چای (بستهٔ ۵۰۰ گرمی)",
+  "allowed_units": [
+   "pack"
+  ],
+  "base_unit": "pack",
+  "toman_per_base_unit": 450000,
+  "household_cap": 10
+ },
+ "oil": {
+  "name_fa": "روغن مایع (بطری ۱٫۵ لیتری)",
+  "allowed_units": [
+   "piece"
+  ],
+  "base_unit": "piece",
+  "toman_per_base_unit": 250000,
+  "household_cap": 6
+ },
+ "eggs": {
+  "name_fa": "تخم‌مرغ (هر شانه ۳۰ عدد)",
+  "allowed_units": [
+   "piece",
+   "pack"
+  ],
+  "base_unit": "piece",
+  "toman_per_base_unit": 8000,
+  "household_cap": 90
+ },
+ "watermelon": {
+  "name_fa": "هندوانه",
+  "allowed_units": [
+   "piece"
+  ],
+  "base_unit": "piece",
+  "toman_per_base_unit": 200000,
+  "household_cap": 4
+ },
+ "melon": {
+  "name_fa": "خربزه",
+  "allowed_units": [
+   "piece"
+  ],
+  "base_unit": "piece",
+  "toman_per_base_unit": 180000,
+  "household_cap": 4
+ },
+ "milk": {
+  "name_fa": "شیر",
+  "allowed_units": [
+   "liter"
+  ],
+  "base_unit": "liter",
+  "toman_per_base_unit": 80000,
+  "household_cap": 10
+ }
+}

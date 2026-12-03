@@ -53,6 +53,13 @@ def sha256(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
+def sha256_csv(p):
+    """sha256 of the CSV as leave_build.py wrote it (csv.writer: CRLF). Git checks text out with LF
+    (.gitattributes eol=lf), so a fresh clone has LF; normalise to CRLF so both give the SOURCE.txt hash."""
+    b = Path(p).read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n')
+    return hashlib.sha256(b).hexdigest()
+
+
 def numbers(data=None):
     data = data or L.load()
     out = {'rows': sum(len(v) for v in data.values()), 'jfk_rows': len(data['jfk'])}
@@ -202,7 +209,7 @@ def selftest():
     t = L.leave_by(ix, 700, .95)
     check('leave_by obeys t + Q(t) <= D, t+5 does not', t + q(ix.sample(t), .95) <= 700 < t + 5 + q(ix.sample(t + 5), .95), L.hhmm(t))
     # the real data
-    check('weekday_trips.csv sha256 = SOURCE.txt', sha256(L.DATA) == DATA_SHA)
+    check('weekday_trips.csv sha256 = SOURCE.txt', sha256_csv(L.DATA) == DATA_SHA)
     data = L.load()
     from datetime import date
     check('all rows are weekdays, Mar 2 .. Apr 30', all(date.fromisoformat(d).weekday() < 5 and '2026-03-02' <= d <= '2026-04-30'
@@ -229,7 +236,7 @@ def selftest():
     node = shutil.which('node')
     if node:
         js = JS.read_text(encoding='utf-8') + '\nconst D=' + json.dumps(page_data()) + ';\nconsole.log(JSON.stringify(selfCheck(D)));'
-        r = subprocess.run([node, '-e', js], capture_output=True, text=True, timeout=60)
+        r = subprocess.run([node, '-'], input=js, capture_output=True, text=True, timeout=60)
         res = json.loads(r.stdout or '{}') if r.returncode == 0 else {}
         check('page JS = Python (leave95, mean rule, backtest)', res.get('ok') is True, r.stdout.strip()[:160] or r.stderr[:160])
     else:

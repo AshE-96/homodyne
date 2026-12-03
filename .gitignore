@@ -23,6 +23,10 @@ __pycache__/
 *.mov
 *.wav
 parts/*/*/artifact/data/
+# Small data that a --selftest reads, so `make check` passes on a fresh clone:
+#   HMD-S09: five public ARC tasks (Apache-2.0) · HMD-020: our own synthetic set, test.jsonl frozen (FROZEN.json)
+!parts/03-standalone/hmd-s09-arc-agi-puzzles/artifact/data/
+!parts/05-season-02/hmd-020-valid-json-wrong-answer/artifact/data/
 
 # generated recording kits (make teleprompter)
 parts/*/*/recording/

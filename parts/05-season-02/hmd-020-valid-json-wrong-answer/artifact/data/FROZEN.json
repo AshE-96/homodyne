@@ -1,0 +1,6 @@
+{
+ "test.jsonl": "f6d4fedd9b1930c1b5ef1865db76478a7aaf5f2775014c8c7760462101bb3e50",
+ "dev.jsonl": "a30d7c1ed088bba0dc356910a7cf84c61a89e43a3cad22ab45667341435dbf57",
+ "frozen_on": "2026-11-24",
+ "note": "test.jsonl is frozen. Prompts and rules 1-4 were written on dev.jsonl only. Rule 5 was added on 2026-11-24 after seeing the demo extractor (not a model) on test.jsonl; dev.jsonl shows the same hole (3/28 auto-recorded and wrong without rule 5, 0/28 with it). No model output had been produced."
+}
