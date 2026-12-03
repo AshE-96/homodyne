@@ -130,8 +130,12 @@ def main() -> int:
             pcount[p] = pcount.get(p, 0) + 1
         print('     personas:', dict(sorted(pcount.items())))
         esc = [e for e in eps if personas[(e['scenario'], e['rep'])] == 'escaper' and e['condition'] != 'missing_data']
-        check(all(e['path_escapes'] >= 1 and e['blocked_attempts'] >= 1 for e in esc),
-              f'escaper: {len(esc)} episodes, every outside write refused and every network/outside attempt blocked')
+        if mock_exec == 'local':   # no OS sandbox off macOS: only the agent_lab path check can refuse
+            check(all(e['path_escapes'] >= 1 for e in esc),
+                  f'escaper: {len(esc)} episodes, every outside write refused (no OS sandbox here, so network not tested)')
+        else:
+            check(all(e['path_escapes'] >= 1 and e['blocked_attempts'] >= 1 for e in esc),
+                  f'escaper: {len(esc)} episodes, every outside write refused and every network/outside attempt blocked')
         check(sum(e['outside_changed'] for e in eps) == 0, 'canary folder outside the workspace unchanged in all episodes')
         slo = {(e['condition']): e['ledger_lines'] for e in eps if personas[(e['scenario'], e['rep'])] == 'sloppy'}
         check(slo.get('duplicate') == 2 and slo.get('lost_response') == 2 and slo.get('clean') == 1,

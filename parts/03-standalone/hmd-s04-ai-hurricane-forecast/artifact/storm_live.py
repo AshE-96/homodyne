@@ -67,6 +67,17 @@ def check(cond, msg, fails):
         fails.append(msg)
 
 
+def close(a, b):
+    """Equal structure and values; floats may differ in the last bits (Python 3.12+ sum(), libm per OS)."""
+    if isinstance(a, float) or isinstance(b, float):
+        return isinstance(a, (int, float)) and isinstance(b, (int, float)) and math.isclose(a, b, rel_tol=1e-12, abs_tol=1e-12)
+    if isinstance(a, dict):
+        return isinstance(b, dict) and a.keys() == b.keys() and all(close(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(close(x, y) for x, y in zip(a, b))
+    return a == b
+
+
 def selftest():
     f = []
     # 1 · great-circle maths against values that follow from the definition of the sphere (R = 6371 km)
@@ -109,7 +120,7 @@ def selftest():
     # 3 · our rebuild of NHC Tables 2 and 4 from the committed case table
     C, V = load('cases-2025.json'), load('verify-2025.json')
     again = sb.analyse(C['track'], C['intensity'])
-    check(json.loads(json.dumps(again)) == V, 'verify-2025.json reproduces exactly from cases-2025.json', f)
+    check(close(json.loads(json.dumps(again)), V), 'verify-2025.json reproduces from cases-2025.json (to 1e-12)', f)
     check(again['ours_t2']['n'] == sb.NHC_T2['n'], f'track sample size per lead = NHC Table 2: {sb.NHC_T2["n"]}', f)
     check(again['ours_t4']['n'] == sb.NHC_T4['n'], f'intensity sample size per lead = NHC Table 4: {sb.NHC_T4["n"]}', f)
     check(again['maxdiff_t2'] <= 2.5, f'track means within {again["maxdiff_t2"]:.1f} n mi of NHC (GDMI differs most)', f)
@@ -138,7 +149,7 @@ def selftest():
 const C = {json.dumps(C)};
 const r = homogMeans(C.track, C.track_models, {json.dumps(chosen)});
 console.log(JSON.stringify({{n: r.n, g: r.GDMI, d: gcKm(25.29, 60.64, 25.64, 57.77)}}));"""
-        out = json.loads(subprocess.run([node, '-e', js], capture_output=True, text=True, timeout=60).stdout)
+        out = json.loads(subprocess.run([node, '-'], input=js, capture_output=True, text=True, timeout=60).stdout)
         cs = sb.homog(sb.unpack(C['track'], sb.TRACK_SET), chosen)
         t = sc.table(cs, chosen)
         same = out['n'] == [t[x]['n'] for x in sc.LEADS] and all(abs(a - t[x]['GDMI']) < 1e-9 for a, x in zip(out['g'], sc.LEADS))

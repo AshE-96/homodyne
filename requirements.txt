@@ -1,0 +1,7 @@
+# Python packages that `make check` needs (episodes + selftest). Everything else in scripts/, tools/
+# and the artifacts is standard library; optional extras (anthropic, tiktoken, ...) are in each README.
+#   python3 -m pip install -r requirements.txt
+chess==1.11.2        # python-chess (GPL-3.0): HMD-S02 chess_live.py
+numpy>=1.26.4        # HMD-017 recsys_xray.py
+matplotlib>=3.8      # HMD-022 routing_lab.py chart
+psutil>=5.9          # HMD-024 offline_lab.py memory sampler

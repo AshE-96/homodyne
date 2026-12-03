@@ -1,0 +1,32 @@
+HMD-S09 · data/tasks/ · five public ARC tasks, copied unmodified (byte for byte) on 28 Nov 2026.
+
+Licence: Apache License 2.0 for both repositories (GitHub API "license": "apache-2.0", checked 28 Nov 2026).
+  ARC-AGI-1  https://github.com/fchollet/ARC-AGI   commit 399030444e0ab0cc8b4e199870fb20b863846f34 (2025-04-04)
+             LICENSE: "Copyright 2019 Francois Chollet."  → data/LICENSE-ARC-AGI-1.txt (full text)
+  ARC-AGI-2  https://github.com/arcprize/ARC-AGI-2  commit f3283f727488ad98fe575ea6a5ac981e4a188e49 (2025-05-15)
+             LICENSE: "Copyright 2019 ARC Prize Foundation." → data/LICENSE-ARC-AGI-2.txt (full text)
+  Note: the idea card (channel/idea-bank-science-and-data-fa.md, card 12) says ARC-AGI-1 is MIT; the repository's
+  own LICENSE file is Apache-2.0. We follow the repository.
+
+Files (sha256 of the committed file):
+  1e0a9b12.json  ARC-AGI-1 data/training/1e0a9b12.json (also in ARC-AGI-2 data/training, formatted differently)
+                 374e897a64b1d1bd0eeb3c00726f181bbba81d3bd36a51ff3e2f035f0d760e50
+  007bbfb7.json  ARC-AGI-1 data/training/007bbfb7.json
+                 11ca5ce82ff2bf9ee978dd9b52c07b060b44ddb98ceee0deaf462bb09599e3a5
+  a5313dff.json  ARC-AGI-1 data/training/a5313dff.json
+                 0c21fa05c988e0eb5850758716a2237b40ec59c74530701615494afc06b2d0e8
+  3aa6fb7a.json  ARC-AGI-1 data/training/3aa6fb7a.json
+                 e73e593c37d9dd8cc9a634f69509ab79eeeba486b3cdb513562253e7244ed955
+  1ae2feb7.json  ARC-AGI-2 data/evaluation/1ae2feb7.json (public evaluation set; 3 test inputs)
+                 2e1d9c2ffed3b8b16a31640c8f1515b23fca1897f12ec6dd2b9d307f81455354
+
+Not committed: the full public sets (ARC-AGI-1 400 training + 400 evaluation; ARC-AGI-2 1,000 training + 120
+evaluation). `python3 arc_core.py fetch` downloads them from the pinned commits into cache/ (git-ignored).
+The semi-private and private sets are not public; nothing here comes from them.
+
+Why these five: each needs a different "core knowledge" prior (gravity/objects, self-similarity, inside vs outside,
+corners/orientation, counting + projection + priority), four are small enough to solve on camera in under a minute,
+and one (1ae2feb7) is from the ARC-AGI-2 public evaluation set, where every task was solved by at least two people
+in two attempts or fewer (ARC-AGI-2 readme). Our one-line rule descriptions (arc_live.py RULES) are our own words.
+Displayed colours: the standard ARC palette (0 black, 1 blue, 2 red, 3 green, 4 yellow, 5 grey, 6 magenta, 7 orange,
+8 light blue, 9 maroon).
