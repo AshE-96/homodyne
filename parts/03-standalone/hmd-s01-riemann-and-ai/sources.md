@@ -73,3 +73,15 @@
 | «مهم‌ترین دستاورد هوش مصنوعی تو ریاضی، با فاصلهٔ زیاد» | «the most significant AI-for-math achievement so far, by quite a margin» | R05، Lichtman |
 | «نوشتار… اون‌قدر بده که هر مجله‌ای فوراً ردشون می‌کرد» | «horribly written (in a way that would lead to immediate rejection at any mathematical journal)» | R05، Radziwiłł |
 | «تا آدم‌ها همهٔ جزئیات رو بررسی نکنن، بهش نمی‌گه قضیه» | نقل غیرمستقیم Quanta از Sarnak | R05 |
+
+## خبر نوامبر ۲۰۲۶: ادعای اثبات RH (افزوده ۱۰ دسامبر ۲۰۲۶)
+
+| شناسه | منبع | چه چیزی از آن آمده | وضعیت |
+|---|---|---|---|
+| R22 | Lean FRO و Mathlib Initiative، «Lean verification of the Riemann Hypothesis»، ۲۱ نوامبر ۲۰۲۶ — https://leanprover-community.github.io/blog/posts/riemann-hypothesis/ | کتابخانهٔ حدود ۱۷ میلیون خطی، فقط وابسته به Mathlib؛ چک با هستهٔ Lean، con-leche، con-ron و چند وارسی‌کنندهٔ مستقل؛ comparator: گزاره = `RiemannHypothesis` در Mathlib؛ «full confidence that Alpöge's proof of the Riemann Hypothesis is correct» | ✅ |
+| R23 | Quanta Magazine، گزارش‌های پیاپی (۲۰، ۲۱ و ۲۴ نوامبر ۲۰۲۶) — https://www.quantamagazine.org/updates/transformation/ | یادداشت چهارصفحه‌ای آلپوگه و جملهٔ «working with Claude»؛ نتیجه ۱۶ نوامبر؛ ساترلند و ددئو؛ دست‌نوشتهٔ ۹۴۰ صفحه‌ای ماسولو (منتشرشده به دست واکیل)؛ انتقاد رادزیویل؛ «The only reason to take this seriously is the Lean formalization» | ✅ |
+| R24 | Zimeng Ye، «Zeros of the Riemann Zeta Function on the Critical Line via Bombieri and Murty-Zaharescu»، arXiv 2611.31915 (۲۵ نوامبر ۲۰۲۶) | اثبات تازه برای ثابت مونتگومری–تیلور (0.6725) | ✅ (چکیده) |
+| R25 | Michael Rubinstein (Waterloo)، «Alpöge/Claude proof of the Generalized Riemann Hypothesis» — https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/ | ۱۷۵٬۱۸۷ فایل؛ پنج قضیهٔ Lean (RH و GRH برای L دیریکله)؛ نسخهٔ کوتاه لوک سرنو و همکاران ۲۵ نوامبر (۷۹۴ ماژول، همان گزاره‌ها)؛ فقط اصل‌های استاندارد؛ متن‌های توضیحی ۴۵ و ۲۶۵ صفحه‌ای ناتمام | ✅ |
+| R26 | بیانیهٔ کوتاه Clay، ۴ دسامبر ۲۰۲۶، به نقل OfficeChai؛ مصاحبهٔ بریدسون با BBC (۲ دسامبر) به نقل WinBuzzer — https://officechai.com/ai/levent-alpoges-proof-of-riemann-hypothesis-is-a-moment-of-enormous-historic-significance-monitoring-it-closely-milennium-prizes-clay-mathematical-institute/ ، https://winbuzzer.com/2026/12/02/ai-assisted-proof-of-riemann-hypothesis-leaves-1-million-prize-undecided-xcxwbn/ | «a moment of enormous historic significance»؛ «pre-AI era»؛ تصمیمی دربارهٔ جایزه نیست | 🔁 (متن اصلی Clay و BBC باز نشد) |
+| R27 | داشبورد وضعیت Bartosz Naskręcki — https://github.com/nasqret/riemann-rev | «announced, machine-checked, not yet refereed»؛ سه اصل استاندارد؛ چه کسی چه چیزی را چک کرده | ✅ (به‌روزرسانی ۲۱ نوامبر) |
+| R07 (به‌روز) | README مخزن openai/math، اوایل دسامبر | «۷۳۶ دست‌نوشته در ۳۷۶ خانواده»؛ همچنان «~42% top-line results formalized» | ✅ |
