@@ -5,8 +5,9 @@ search Mathlib for it (`#find` or the docs site) and fix the name; do not change
 
 What to show:
   1. A fact Lean accepts only with a proof: ζ(2) = π²/6.
-  2. A statement Lean can WRITE but nobody can prove: the Riemann hypothesis itself. `sorry` = "proof missing".
-     Lean then warns: declaration uses 'sorry'. That warning is the honest state of mathematics in 2026.
+  2. A statement Lean can WRITE: the Riemann hypothesis itself. Here `sorry` = "proof missing in THIS file".
+     Lean then warns: declaration uses 'sorry'. Script frame 13 comes back to this: on 20 Nov 2026 a ~17M-line
+     Lean proof of this same Mathlib statement was announced (Alpöge with Claude; sources.md R22-R27).
   3. Anthropic's repository states its theorem against the SAME `riemannZeta` (see the paper, Appendix A):
      ∀ ε > 0, ∃ T₀, ∀ T ≥ T₀, (2/3 − ε) · N(T, 2T) ≤ N₀*(T, 2T)
 -/
